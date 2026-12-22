@@ -15,28 +15,22 @@ const Header: FC<{ showNotice: () => void }> = ({ showNotice }) => {
   useEffect(() => {
     Geolocation.requestAuthorization();
 
-    const watchId = Geolocation.watchPosition(
+    Geolocation.getCurrentPosition(
       position => {
         const { latitude, longitude } = position.coords;
 
         reverseGeocode(latitude, longitude, setUser);
       },
       error => {
-        console.log('❌ Location Error:', error);
+        console.log('Location Error:', error);
       },
       {
         enableHighAccuracy: true,
-        distanceFilter: 0,
-        interval: 5000,
-        fastestInterval: 2000,
+        timeout: 15000,
+        maximumAge: 10000,
       },
     );
-
-    return () => {
-      Geolocation.clearWatch(watchId);
-    };
   }, [setUser]);
-
   return (
     <View style={styles.subContainer}>
       <View>

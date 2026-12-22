@@ -21,8 +21,11 @@ export const reverseGeocode = async (
     if (response.data.status === 'OK' && response.data.results?.length > 0) {
       const address = response.data.results[0].formatted_address;
 
-      updateUserLocation(
-        { liveLocation: { latitude, longitude }, address },
+      await updateUserLocation(
+        {
+          liveLocation: { latitude, longitude },
+          address,
+        },
         setUser,
       );
     }

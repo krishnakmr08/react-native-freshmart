@@ -88,8 +88,9 @@ export const refetchUser = async (setUser: any) => {
 
 export const updateUserLocation = async (data: any, setUser: any) => {
   try {
-    await appAxios.patch('/user', data);
-    await refetchUser(setUser);
+    const response = await appAxios.patch('/user', data);
+
+    setUser(response.data.user);
   } catch (error) {
     console.log('updateUserLocation Error', error);
   }
